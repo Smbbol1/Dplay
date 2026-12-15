@@ -1,0 +1,70 @@
+package com.dplay.app
+import android.annotation.SuppressLint; import android.content.pm.ActivityInfo; import android.graphics.Bitmap; import android.os.Bundle; import android.view.*; import android.view.inputmethod.EditorInfo; import android.webkit.*; import android.widget.*; import androidx.activity.OnBackPressedCallback; import androidx.appcompat.app.AppCompatActivity
+class MainActivity : AppCompatActivity() {
+    private lateinit var web: WebView; private lateinit var urlBox: EditText; private lateinit var shieldTxt: TextView; private lateinit var bar: ProgressBar
+    private var customView: View? = null; private var customCallback: WebChromeClient.CustomViewCallback? = null; private lateinit var fullContainer: FrameLayout
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        val root = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()) }
+        val mainCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val topBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setBackgroundColor(0xFF0B0D12.toInt()); setPadding(14,12,14,12) }
+        val btnHome = TextView(this).apply { text = "⌂"; textSize = 20f; setTextColor(0xFF00E5FF.toInt()); setPadding(14,6,18,6); setOnClickListener { loadHome() } }
+        urlBox = EditText(this).apply { hint = "Buscar o pegar enlace..."; setHintTextColor(0xFF6C7689.toInt()); setTextColor(0xFFFFFFFF.toInt()); textSize = 14f; isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_GO; setBackgroundColor(0xFF151922.toInt()); setPadding(22,14,22,14); layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f) }
+        shieldTxt = TextView(this).apply { text = "🛡0"; textSize = 12f; setTextColor(0xFF00E5FF.toInt()); setPadding(16,8,10,8) }
+        val btnRel = TextView(this).apply { text = "↻"; textSize = 19f; setTextColor(0xFFFFFFFF.toInt()); setPadding(12,6,12,6); setOnClickListener { web.reload() } }
+        topBar.addView(btnHome); topBar.addView(urlBox); topBar.addView(shieldTxt); topBar.addView(btnRel)
+        bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; visibility = View.GONE; layoutParams = LinearLayout.LayoutParams(-1, 6) }
+        web = WebView(this).apply { layoutParams = LinearLayout.LayoutParams(-1, 0, 1f); setBackgroundColor(0xFF000000.toInt()) }
+        mainCol.addView(topBar); mainCol.addView(bar); mainCol.addView(web)
+        fullContainer = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()); visibility = View.GONE }
+        root.addView(mainCol); root.addView(fullContainer); setContentView(root)
+        setupWeb(); loadHome()
+        urlBox.setOnEditorActionListener { _, id, _ -> if (id == EditorInfo.IME_ACTION_GO) { go(urlBox.text.toString()); true } else false }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (customView != null) { web.webChromeClient?.onHideCustomView(); return }
+                if (web.canGoBack()) web.goBack() else finish()
+            }
+        })
+    }
+    private fun loadHome() { urlBox.setText(""); web.loadDataWithBaseURL("https://dplay.local", HomePage.html, "text/html", "utf-8", null) }
+    private fun go(raw: String) {
+        val q = raw.trim(); if (q.isEmpty()) return
+        val target = when { q.startsWith("http://") || q.startsWith("https://") -> q; q.contains(".") && !q.contains(" ") -> "https://$q"; else -> "https://google.com" + java.net.URLEncoder.encode(q, "UTF-8") }
+        web.loadUrl(target)
+    }
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun setupWeb() {
+        web.settings.apply { javaScriptEnabled = true; domStorageEnabled = true; mediaPlaybackRequiresUserGesture = false; setSupportMultipleWindows(false); javaScriptCanOpenWindowsAutomatically = false; useWideViewPort = true; loadWithOverviewMode = true; builtInZoomControls = true; displayZoomControls = false; userAgentString = userAgentString.replace("; wv", "") }
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(v: WebView?, r: WebResourceRequest?): WebResourceResponse? {
+                val u = r?.url?.toString() ?: return null
+                if (AdBlocker.isAd(u)) { runOnUiThread { shieldTxt.text = "🛡" + AdBlocker.blockedCount }; return AdBlocker.emptyResponse() }
+                return null
+            }
+            override fun shouldOverrideUrlLoading(v: WebView?, r: WebResourceRequest?): Boolean {
+                val u = r?.url?.toString() ?: return false
+                if (AdBlocker.isAd(u)) { shieldTxt.text = "🛡" + AdBlocker.blockedCount; return true }
+                if (!u.startsWith("http://") && !u.startsWith("https://")) return true
+                return false
+            }
+            override fun onPageStarted(v: WebView?, u: String?, f: Bitmap?) { if (u != null && !u.startsWith("https://dplay.local")) urlBox.setText(u) }
+            override fun onPageFinished(v: WebView?, u: String?) {
+                v?.evaluateJavascript("(function(){window.open=function(){return null;};document.querySelectorAll([id*="ad-"],[class*="ad-"],[id*="popup"],[class*="popup"],iframe[src*="ads"]).forEach(e=>e.remove());})();", null)
+            }
+        }
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onProgressChanged(v: WebView?, p: Int) { bar.visibility = if (p < 100) View.VISIBLE else View.GONE; bar.progress = p }
+            override fun onShowCustomView(view: View?, cb: CustomViewCallback?) {
+                if (customView != null) { cb?.onCustomViewHidden(); return }
+                customView = view; customCallback = cb; fullContainer.addView(view); fullContainer.visibility = View.VISIBLE
+                requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            }
+            override fun onHideCustomView() {
+                fullContainer.removeAllViews(); fullContainer.visibility = View.GONE; customView = null; customCallback?.onCustomViewHidden()
+                requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            }
+        }
+    }
+}

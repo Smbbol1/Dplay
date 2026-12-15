@@ -1,34 +1,21 @@
-name: Build Lintecam Android APK (ARMv8)
-
-on:
-  workflow_dispatch:
-
+name: Build Dplay APK
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x ./gradlew
-
-      - name: Build Debug APK (ARMv8)
-        run: ./gradlew assembleDebug
-
-      - name: Upload Lintecam APK Artifact
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: chmod +x gradlew && ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log
+      - if: failure()
         uses: actions/upload-artifact@v4
-        with:
-          name: Lintecam-v1.0-arm64-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+        with: { name: build-error-log, path: build.log }
+      - name: Sign APK
+        run: |
+          keytool -genkeypair -v -keystore dplay.jks -alias dplay -keyalg RSA -keysize 2048 -validity 10000 -storepass dplay2026 -keypass dplay2026 -dname "CN=Dplay,O=Dplay,C=BO"
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+          $BUILD_TOOLS/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          $BUILD_TOOLS/apksigner sign --ks dplay.jks --ks-pass pass:dplay2026 --key-pass pass:dplay2026 --out Dplay-v1.0-arm64-signed.apk aligned.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: Dplay-v1.0-arm64-signed, path: Dplay-v1.0-arm64-signed.apk }
