@@ -1,5 +1,5 @@
 package com.dplay.app
-import android.annotation.SuppressLint; import android.content.pm.ActivityInfo; import android.graphics.Bitmap; import android.os.Bundle; import android.view.*; import android.view.inputmethod.EditorInfo; import android.webkit.*; import android.widget.*; import androidx.activity.OnBackPressedCallback; import androidx.appcompat.app.AppCompatActivity
+import android.annotation.SuppressLint; import android.content.ClipData; import android.content.ClipboardManager; import android.content.pm.ActivityInfo; import android.graphics.Bitmap; import android.graphics.drawable.GradientDrawable; import android.os.Bundle; import android.view.*; import android.view.inputmethod.EditorInfo; import android.webkit.*; import android.widget.*; import androidx.activity.OnBackPressedCallback; import androidx.appcompat.app.AppCompatActivity; import androidx.core.view.ViewCompat; import androidx.core.view.WindowInsetsCompat
 class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView; private lateinit var urlBox: EditText; private lateinit var shieldTxt: TextView; private lateinit var bar: ProgressBar
     private var customView: View? = null; private var customCallback: WebChromeClient.CustomViewCallback? = null; private lateinit var fullContainer: FrameLayout
@@ -8,15 +8,23 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(b)
         val root = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()) }
         val mainCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        val topBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setBackgroundColor(0xFF0B0D12.toInt()); setPadding(14,12,14,12) }
-        val btnHome = TextView(this).apply { text = "⌂"; textSize = 20f; setTextColor(0xFF00E5FF.toInt()); setPadding(14,6,18,6); setOnClickListener { loadHome() } }
-        urlBox = EditText(this).apply { hint = "Buscar o pegar enlace..."; setHintTextColor(0xFF6C7689.toInt()); setTextColor(0xFFFFFFFF.toInt()); textSize = 14f; isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_GO; setBackgroundColor(0xFF151922.toInt()); setPadding(22,14,22,14); layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f) }
-        shieldTxt = TextView(this).apply { text = "🛡0"; textSize = 12f; setTextColor(0xFF00E5FF.toInt()); setPadding(16,8,10,8) }
-        val btnRel = TextView(this).apply { text = "↻"; textSize = 19f; setTextColor(0xFFFFFFFF.toInt()); setPadding(12,6,12,6); setOnClickListener { web.reload() } }
-        topBar.addView(btnHome); topBar.addView(urlBox); topBar.addView(shieldTxt); topBar.addView(btnRel)
-        bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; visibility = View.GONE; layoutParams = LinearLayout.LayoutParams(-1, 6) }
+        ViewCompat.setOnApplyWindowInsetsListener(mainCol) { v, ins -> val s = ins.getInsets(WindowInsetsCompat.Type.systemBars()); v.setPadding(s.left, s.top, s.right, s.bottom); ins }
+        val topBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setBackgroundColor(0xFF0A0C10.toInt()); setPadding(18,14,18,14) }
+        val pill = GradientDrawable().apply { setColor(0xFF161B24.toInt()); cornerRadius = 48f; setStroke(2, 0xFF252D3D.toInt()) }
+        urlBox = EditText(this).apply { hint = "Buscar en Google o pegar URL..."; setHintTextColor(0xFF7A8599.toInt()); setTextColor(0xFFFFFFFF.toInt()); textSize = 14f; isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_GO; background = pill; setPadding(32,16,32,16); layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f) }
+        shieldTxt = TextView(this).apply { text = "🛡0"; textSize = 12f; setTextColor(0xFF00E5FF.toInt()); setPadding(18,10,12,10) }
+        val btnClear = TextView(this).apply { text = "✕"; textSize = 15f; setTextColor(0xFF8A94A6.toInt()); setPadding(12,10,12,10); setOnClickListener { urlBox.setText(""); urlBox.requestFocus() } }
+        topBar.addView(urlBox); topBar.addView(btnClear); topBar.addView(shieldTxt)
+        bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; visibility = View.GONE; layoutParams = LinearLayout.LayoutParams(-1, 5) }
         web = WebView(this).apply { layoutParams = LinearLayout.LayoutParams(-1, 0, 1f); setBackgroundColor(0xFF000000.toInt()) }
-        mainCol.addView(topBar); mainCol.addView(bar); mainCol.addView(web)
+        val botBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER; setBackgroundColor(0xFF0A0C10.toInt()); setPadding(0,8,0,8) }
+        fun navBtn(t: String, act: () -> Unit) = TextView(this).apply { text = t; textSize = 18f; gravity = Gravity.CENTER; setTextColor(0xFFD0D7E5.toInt()); layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f); setPadding(0,10,0,10); setOnClickListener { act() } }
+        botBar.addView(navBtn("◀") { if (web.canGoBack()) web.goBack() })
+        botBar.addView(navBtn("▶") { if (web.canGoForward()) web.goForward() })
+        botBar.addView(navBtn("⌂") { loadHome() })
+        botBar.addView(navBtn("↻") { web.reload() })
+        botBar.addView(navBtn("📋") { val u = web.url ?: ""; if (u.startsWith("http") && !u.contains("dplay.local")) { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("url", u)); Toast.makeText(this, "Enlace copiado", Toast.LENGTH_SHORT).show() } })
+        mainCol.addView(topBar); mainCol.addView(bar); mainCol.addView(web); mainCol.addView(botBar)
         fullContainer = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()); visibility = View.GONE }
         root.addView(mainCol); root.addView(fullContainer); setContentView(root)
         setupWeb(); loadHome()
