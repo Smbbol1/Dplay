@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
         botBar.addView(navBtn("->") { if (web.canGoForward()) web.goForward() })
         botBar.addView(navBtn("HOME") { loadHome() })
         botBar.addView(navBtn("RELOAD") { web.reload() })
-        botBar.addView(navBtn("COPY") { val u = web.url ?: ""; if (u.startsWith("http") && !u.contains("dplay.local")) { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("url", u)); Toast.makeText(this, "Enlace copiado", Toast.LENGTH_SHORT).show() } })
+        botBar.addView(navBtn("COPY") { val u = web.url ?: ""; if (u.startsWith("http") && !u.contains("dplay.local")) { (getSystemService(android.content.Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("url", u)); Toast.makeText(this, "Enlace copiado", Toast.LENGTH_SHORT).show() } })
         mainCol.addView(topBar); mainCol.addView(bar); mainCol.addView(web); mainCol.addView(botBar)
         fullContainer = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()); visibility = View.GONE }
         root.addView(mainCol); root.addView(fullContainer); setContentView(root)
@@ -44,7 +44,7 @@ class MainActivity : AppCompatActivity() {
     }
     @SuppressLint("SetJavaScriptEnabled")
     private fun setupWeb() {
-        web.settings.apply { javaScriptEnabled = true; domStorageEnabled = true; mediaPlaybackRequiresUserGesture = false; setSupportMultipleWindows(false); javaScriptCanOpenWindowsAutomatically = false; useWideViewPort = true; loadWithOverviewMode = true; builtInZoomControls = true; displayZoomControls = false; userAgentString = userAgentString.replace("; wv", "") }
+        web.settings.apply { javaScriptEnabled = true; domStorageEnabled = true; mediaPlaybackRequiresUserGesture = false; setSupportMultipleWindows(false); javaScriptCanOpenWindowsAutomatically = false; useWideViewPort = true; loadWithOverviewMode = true; builtInZoomControls = true; displayZoomControls = false; userAgentString = userAgentString?.replace("; wv", "") }
         web.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(v: WebView?, r: WebResourceRequest?): WebResourceResponse? {
                 val u = r?.url?.toString() ?: return null
