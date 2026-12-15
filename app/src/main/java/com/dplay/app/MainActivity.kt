@@ -2,7 +2,7 @@ package com.dplay.app
 import android.annotation.SuppressLint; import android.content.ClipData; import android.content.ClipboardManager; import android.content.pm.ActivityInfo; import android.graphics.Bitmap; import android.graphics.drawable.GradientDrawable; import android.os.Bundle; import android.view.*; import android.view.inputmethod.EditorInfo; import android.webkit.*; import android.widget.*; import androidx.activity.OnBackPressedCallback; import androidx.appcompat.app.AppCompatActivity; import androidx.core.view.ViewCompat; import androidx.core.view.WindowInsetsCompat
 class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView; private lateinit var urlBox: EditText; private lateinit var shieldTxt: TextView; private lateinit var bar: ProgressBar
-    private var customView: View? = null; private var customCallback: WebChromeClient.CustomViewCallback? = null; private lateinit var fullContainer: FrameLayout; private lateinit var mainCol: LinearLayout; private lateinit var mainCol: LinearLayout
+    private var customView: View? = null; private var customCallback: WebChromeClient.CustomViewCallback? = null; private lateinit var fullContainer: FrameLayout; private lateinit var mainCol: LinearLayout; private lateinit var mainCol: LinearLayout; private lateinit var mainCol: LinearLayout
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
