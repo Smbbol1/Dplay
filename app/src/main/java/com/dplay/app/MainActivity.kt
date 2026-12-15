@@ -12,18 +12,18 @@ class MainActivity : AppCompatActivity() {
         val topBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setBackgroundColor(0xFF0A0C10.toInt()); setPadding(18,14,18,14) }
         val pill = GradientDrawable().apply { setColor(0xFF161B24.toInt()); cornerRadius = 48f; setStroke(2, 0xFF252D3D.toInt()) }
         urlBox = EditText(this).apply { hint = "Buscar en Google o pegar URL..."; setHintTextColor(0xFF7A8599.toInt()); setTextColor(0xFFFFFFFF.toInt()); textSize = 14f; isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_GO; background = pill; setPadding(32,16,32,16); layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f) }
-        shieldTxt = TextView(this).apply { text = "🛡0"; textSize = 12f; setTextColor(0xFF00E5FF.toInt()); setPadding(18,10,12,10) }
-        val btnClear = TextView(this).apply { text = "✕"; textSize = 15f; setTextColor(0xFF8A94A6.toInt()); setPadding(12,10,12,10); setOnClickListener { urlBox.setText(""); urlBox.requestFocus() } }
+        shieldTxt = TextView(this).apply { text = "AD:0"; textSize = 12f; setTextColor(0xFF00E5FF.toInt()); setPadding(18,10,12,10) }
+        val btnClear = TextView(this).apply { text = "X"; textSize = 15f; setTextColor(0xFF8A94A6.toInt()); setPadding(12,10,12,10); setOnClickListener { urlBox.setText(""); urlBox.requestFocus() } }
         topBar.addView(urlBox); topBar.addView(btnClear); topBar.addView(shieldTxt)
         bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; visibility = View.GONE; layoutParams = LinearLayout.LayoutParams(-1, 5) }
         web = WebView(this).apply { layoutParams = LinearLayout.LayoutParams(-1, 0, 1f); setBackgroundColor(0xFF000000.toInt()) }
         val botBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER; setBackgroundColor(0xFF0A0C10.toInt()); setPadding(0,8,0,8) }
         fun navBtn(t: String, act: () -> Unit) = TextView(this).apply { text = t; textSize = 18f; gravity = Gravity.CENTER; setTextColor(0xFFD0D7E5.toInt()); layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f); setPadding(0,10,0,10); setOnClickListener { act() } }
-        botBar.addView(navBtn("◀") { if (web.canGoBack()) web.goBack() })
-        botBar.addView(navBtn("▶") { if (web.canGoForward()) web.goForward() })
-        botBar.addView(navBtn("⌂") { loadHome() })
-        botBar.addView(navBtn("↻") { web.reload() })
-        botBar.addView(navBtn("📋") { val u = web.url ?: ""; if (u.startsWith("http") && !u.contains("dplay.local")) { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("url", u)); Toast.makeText(this, "Enlace copiado", Toast.LENGTH_SHORT).show() } })
+        botBar.addView(navBtn("<-") { if (web.canGoBack()) web.goBack() })
+        botBar.addView(navBtn("->") { if (web.canGoForward()) web.goForward() })
+        botBar.addView(navBtn("HOME") { loadHome() })
+        botBar.addView(navBtn("RELOAD") { web.reload() })
+        botBar.addView(navBtn("COPY") { val u = web.url ?: ""; if (u.startsWith("http") && !u.contains("dplay.local")) { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("url", u)); Toast.makeText(this, "Enlace copiado", Toast.LENGTH_SHORT).show() } })
         mainCol.addView(topBar); mainCol.addView(bar); mainCol.addView(web); mainCol.addView(botBar)
         fullContainer = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()); visibility = View.GONE }
         root.addView(mainCol); root.addView(fullContainer); setContentView(root)
@@ -48,12 +48,12 @@ class MainActivity : AppCompatActivity() {
         web.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(v: WebView?, r: WebResourceRequest?): WebResourceResponse? {
                 val u = r?.url?.toString() ?: return null
-                if (AdBlocker.isAd(u)) { runOnUiThread { shieldTxt.text = "🛡" + AdBlocker.blockedCount }; return AdBlocker.emptyResponse() }
+                if (AdBlocker.isAd(u)) { runOnUiThread { shieldTxt.text = "AD:" + AdBlocker.blockedCount }; return AdBlocker.emptyResponse() }
                 return null
             }
             override fun shouldOverrideUrlLoading(v: WebView?, r: WebResourceRequest?): Boolean {
                 val u = r?.url?.toString() ?: return false
-                if (AdBlocker.isAd(u)) { shieldTxt.text = "🛡" + AdBlocker.blockedCount; return true }
+                if (AdBlocker.isAd(u)) { shieldTxt.text = "AD:" + AdBlocker.blockedCount; return true }
                 if (!u.startsWith("http://") && !u.startsWith("https://")) return true
                 return false
             }
