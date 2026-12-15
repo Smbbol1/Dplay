@@ -2,12 +2,12 @@ package com.dplay.app
 import android.annotation.SuppressLint; import android.content.ClipData; import android.content.ClipboardManager; import android.content.pm.ActivityInfo; import android.graphics.Bitmap; import android.graphics.drawable.GradientDrawable; import android.os.Bundle; import android.view.*; import android.view.inputmethod.EditorInfo; import android.webkit.*; import android.widget.*; import androidx.activity.OnBackPressedCallback; import androidx.appcompat.app.AppCompatActivity; import androidx.core.view.ViewCompat; import androidx.core.view.WindowInsetsCompat
 class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView; private lateinit var urlBox: EditText; private lateinit var shieldTxt: TextView; private lateinit var bar: ProgressBar
-    private var customView: View? = null; private var customCallback: WebChromeClient.CustomViewCallback? = null; private lateinit var fullContainer: FrameLayout
+    private var customView: View? = null; private var customCallback: WebChromeClient.CustomViewCallback? = null; private lateinit var fullContainer: FrameLayout; private lateinit var mainCol: LinearLayout
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         val root = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()) }
-        val mainCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        mainCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         ViewCompat.setOnApplyWindowInsetsListener(mainCol) { v, ins -> val s = ins.getInsets(WindowInsetsCompat.Type.systemBars()); v.setPadding(s.left, s.top, s.right, s.bottom); ins }
         val topBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setBackgroundColor(0xFF0A0C10.toInt()); setPadding(18,14,18,14) }
         val pill = GradientDrawable().apply { setColor(0xFF161B24.toInt()); cornerRadius = 48f; setStroke(2, 0xFF252D3D.toInt()) }
@@ -66,11 +66,20 @@ class MainActivity : AppCompatActivity() {
             override fun onProgressChanged(v: WebView?, p: Int) { bar.visibility = if (p < 100) View.VISIBLE else View.GONE; bar.progress = p }
             override fun onShowCustomView(view: View?, cb: CustomViewCallback?) {
                 if (customView != null) { cb?.onCustomViewHidden(); return }
-                customView = view; customCallback = cb; fullContainer.addView(view); fullContainer.visibility = View.VISIBLE
+                customView = view; customCallback = cb; mainCol.visibility = View.GONE
+                fullContainer.removeAllViews(); fullContainer.addView(view, FrameLayout.LayoutParams(-1, -1))
+                fullContainer.visibility = View.VISIBLE; fullContainer.bringToFront()
+                window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                @Suppress("DEPRECATION")
+                window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
                 requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             }
             override fun onHideCustomView() {
-                fullContainer.removeAllViews(); fullContainer.visibility = View.GONE; customView = null; customCallback?.onCustomViewHidden()
+                fullContainer.removeAllViews(); fullContainer.visibility = View.GONE; mainCol.visibility = View.VISIBLE
+                customView = null; customCallback?.onCustomViewHidden()
+                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                @Suppress("DEPRECATION")
+                window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE
                 requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
             }
         }
