@@ -1,0 +1,514 @@
+=== PILOTO ===
+[1/3] Validando XML...
+[2/3] Validando sintaxis Kotlin con kotlinc...
+app/src/main/java/com/dplay/app/AdBlocker.kt:2:8: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/AdBlocker.kt:2:32: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/AdBlocker.kt:7:51: error: unresolved reference 'Uri'.
+app/src/main/java/com/dplay/app/AdBlocker.kt:11:27: error: unresolved reference 'WebResourceResponse'.
+app/src/main/java/com/dplay/app/AppController.kt:2:8: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/AppController.kt:2:40: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/AppController.kt:2:71: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/AppController.kt:3:23: error: unresolved reference 'Application'.
+class AppController : Application() {
+app/src/main/java/com/dplay/app/AppController.kt:5:9: error: unresolved reference 'Application'.
+app/src/main/java/com/dplay/app/AppController.kt:5:15: error: unresolved reference 'onCreate'.
+app/src/main/java/com/dplay/app/AppController.kt:10:25: error: unresolved reference 'Intent'.
+                val i = Intent(this, CrashActivity::class.java).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK); putExtra("ERR", sw.toString()) }
+app/src/main/java/com/dplay/app/AppController.kt:10:65: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+                val i = Intent(this, CrashActivity::class.java).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK); putExtra("ERR", sw.toString()) }
+app/src/main/java/com/dplay/app/AppController.kt:10:71: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+                val i = Intent(this, CrashActivity::class.java).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK); putExtra("ERR", sw.toString()) }
+app/src/main/java/com/dplay/app/AppController.kt:10:73: error: unresolved reference 'addFlags'.
+                val i = Intent(this, CrashActivity::class.java).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK); putExtra("ERR", sw.toString()) }
+app/src/main/java/com/dplay/app/AppController.kt:10:82: error: unresolved reference 'Intent'.
+                val i = Intent(this, CrashActivity::class.java).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK); putExtra("ERR", sw.toString()) }
+app/src/main/java/com/dplay/app/AppController.kt:10:115: error: unresolved reference 'Intent'.
+                val i = Intent(this, CrashActivity::class.java).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK); putExtra("ERR", sw.toString()) }
+app/src/main/java/com/dplay/app/AppController.kt:10:149: error: unresolved reference 'putExtra'.
+                val i = Intent(this, CrashActivity::class.java).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK); putExtra("ERR", sw.toString()) }
+app/src/main/java/com/dplay/app/AppController.kt:11:17: error: unresolved reference 'startActivity'.
+app/src/main/java/com/dplay/app/AppController.kt:13:13: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/AppController.kt:13:44: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:2:8: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:2:34: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:2:60: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:2:85: error: unresolved reference 'androidx'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:3:23: error: unresolved reference 'AppCompatActivity'.
+class CrashActivity : AppCompatActivity() {
+app/src/main/java/com/dplay/app/CrashActivity.kt:4:30: error: unresolved reference 'Bundle'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:5:9: error: unresolved reference 'AppCompatActivity'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:5:15: error: unresolved reference 'onCreate'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:5:38: error: unresolved reference 'intent'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:6:18: error: unresolved reference 'TextView'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:6:33: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/CrashActivity.kt:6:39: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/CrashActivity.kt:6:41: error: unresolved reference 'text'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:6:81: error: unresolved reference 'setTextColor'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:6:115: error: unresolved reference 'textSize'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:6:131: error: unresolved reference 'setPadding'.
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:19: error: unresolved reference 'Button'.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:32: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:38: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:40: error: unresolved reference 'text'.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:65: error: unresolved reference 'setOnClickListener'.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:87: error: unresolved reference 'getSystemService'.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:104: error: unresolved reference 'CLIPBOARD_SERVICE'.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:126: error: unresolved reference 'ClipboardManager'.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:144: error: unresolved reference 'setPrimaryClip'.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:159: error: unresolved reference 'ClipData'.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:195: error: unresolved reference 'Toast'.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:7:239: error: unresolved reference 'Toast'.
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:9: error: unresolved reference 'setContentView'.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:24: error: unresolved reference 'LinearLayout'.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:43: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:49: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:51: error: unresolved reference 'orientation'.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:65: error: unresolved reference 'LinearLayout'.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:88: error: unresolved reference 'setBackgroundColor'.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:128: error: unresolved reference 'addView'.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:142: error: unresolved reference 'addView'.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:150: error: unresolved reference 'ScrollView'.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:181: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:187: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/CrashActivity.kt:8:189: error: unresolved reference 'addView'.
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+app/src/main/java/com/dplay/app/MainActivity.kt:2:8: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:48: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:81: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:122: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:162: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:194: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:245: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:271: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:294: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:338: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:363: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:388: error: unresolved reference 'androidx'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:436: error: unresolved reference 'androidx'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:485: error: unresolved reference 'androidx'.
+app/src/main/java/com/dplay/app/MainActivity.kt:2:523: error: unresolved reference 'androidx'.
+app/src/main/java/com/dplay/app/MainActivity.kt:3:22: error: unresolved reference 'AppCompatActivity'.
+class MainActivity : AppCompatActivity() {
+app/src/main/java/com/dplay/app/MainActivity.kt:4:31: error: unresolved reference 'WebView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:4:69: error: unresolved reference 'EditText'.
+app/src/main/java/com/dplay/app/MainActivity.kt:4:111: error: unresolved reference 'TextView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:4:147: error: unresolved reference 'ProgressBar'.
+app/src/main/java/com/dplay/app/MainActivity.kt:5:29: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:5:71: error: unresolved reference 'WebChromeClient'.
+app/src/main/java/com/dplay/app/MainActivity.kt:5:151: error: unresolved reference 'FrameLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:5:194: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:6:6: error: unresolved reference 'SuppressLint'.
+app/src/main/java/com/dplay/app/MainActivity.kt:7:30: error: unresolved reference 'Bundle'.
+app/src/main/java/com/dplay/app/MainActivity.kt:8:9: error: unresolved reference 'AppCompatActivity'.
+app/src/main/java/com/dplay/app/MainActivity.kt:8:15: error: unresolved reference 'onCreate'.
+app/src/main/java/com/dplay/app/MainActivity.kt:9:20: error: unresolved reference 'FrameLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:9:38: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:9:44: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:9:46: error: unresolved reference 'setBackgroundColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:10:19: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:10:38: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:10:44: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:10:46: error: unresolved reference 'orientation'.
+app/src/main/java/com/dplay/app/MainActivity.kt:10:60: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:11:9: error: unresolved reference 'ViewCompat'.
+app/src/main/java/com/dplay/app/MainActivity.kt:11:62: error: cannot infer type for value parameter 'v'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:11:65: error: cannot infer type for value parameter 'ins'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:11:84: error: unresolved reference 'getInsets'.
+app/src/main/java/com/dplay/app/MainActivity.kt:11:94: error: unresolved reference 'WindowInsetsCompat'.
+app/src/main/java/com/dplay/app/MainActivity.kt:11:135: error: unresolved reference 'setPadding'.
+app/src/main/java/com/dplay/app/MainActivity.kt:12:22: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:12:41: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:12:47: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:12:49: error: unresolved reference 'orientation'.
+app/src/main/java/com/dplay/app/MainActivity.kt:12:63: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:12:88: error: unresolved reference 'gravity'.
+app/src/main/java/com/dplay/app/MainActivity.kt:12:98: error: unresolved reference 'Gravity'.
+app/src/main/java/com/dplay/app/MainActivity.kt:12:123: error: unresolved reference 'setBackgroundColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:12:163: error: unresolved reference 'setPadding'.
+app/src/main/java/com/dplay/app/MainActivity.kt:13:20: error: unresolved reference 'GradientDrawable'.
+app/src/main/java/com/dplay/app/MainActivity.kt:13:39: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:13:45: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:13:47: error: unresolved reference 'setColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:13:77: error: unresolved reference 'cornerRadius'.
+app/src/main/java/com/dplay/app/MainActivity.kt:13:97: error: unresolved reference 'setStroke'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:18: error: unresolved reference 'EditText'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:33: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:39: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:41: error: unresolved reference 'hint'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:83: error: unresolved reference 'setHintTextColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:121: error: unresolved reference 'setTextColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:155: error: unresolved reference 'textSize'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:171: error: unresolved reference 'isSingleLine'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:192: error: unresolved reference 'imeOptions'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:205: error: unresolved reference 'EditorInfo'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:231: error: unresolved reference 'background'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:250: error: unresolved reference 'setPadding'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:275: error: unresolved reference 'layoutParams'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:290: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:14:319: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:15:21: error: unresolved reference 'TextView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:15:36: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:15:42: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:15:44: error: unresolved reference 'text'.
+app/src/main/java/com/dplay/app/MainActivity.kt:15:59: error: unresolved reference 'textSize'.
+app/src/main/java/com/dplay/app/MainActivity.kt:15:75: error: unresolved reference 'setTextColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:15:109: error: unresolved reference 'setPadding'.
+app/src/main/java/com/dplay/app/MainActivity.kt:16:24: error: unresolved reference 'TextView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:16:39: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:16:45: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:16:47: error: unresolved reference 'text'.
+app/src/main/java/com/dplay/app/MainActivity.kt:16:59: error: unresolved reference 'textSize'.
+app/src/main/java/com/dplay/app/MainActivity.kt:16:75: error: unresolved reference 'setTextColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:16:109: error: unresolved reference 'setPadding'.
+app/src/main/java/com/dplay/app/MainActivity.kt:16:134: error: unresolved reference 'setOnClickListener'.
+app/src/main/java/com/dplay/app/MainActivity.kt:16:162: error: unresolved reference 'setText'.
+app/src/main/java/com/dplay/app/MainActivity.kt:16:182: error: unresolved reference 'requestFocus'.
+app/src/main/java/com/dplay/app/MainActivity.kt:17:16: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:17:40: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:17:66: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:18:15: error: unresolved reference 'ProgressBar'.
+app/src/main/java/com/dplay/app/MainActivity.kt:18:39: error: unresolved reference 'android'.
+app/src/main/java/com/dplay/app/MainActivity.kt:18:82: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:18:88: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:18:90: error: function invocation 'max()' expected.
+app/src/main/java/com/dplay/app/MainActivity.kt:18:90: error: variable expected.
+app/src/main/java/com/dplay/app/MainActivity.kt:18:101: error: unresolved reference 'visibility'.
+app/src/main/java/com/dplay/app/MainActivity.kt:18:114: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:18:125: error: unresolved reference 'layoutParams'.
+app/src/main/java/com/dplay/app/MainActivity.kt:18:140: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:19:15: error: unresolved reference 'WebView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:19:29: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:19:35: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:19:37: error: unresolved reference 'layoutParams'.
+app/src/main/java/com/dplay/app/MainActivity.kt:19:52: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:19:90: error: unresolved reference 'setBackgroundColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:20:22: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:20:41: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:20:47: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:20:49: error: unresolved reference 'orientation'.
+app/src/main/java/com/dplay/app/MainActivity.kt:20:63: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:20:88: error: unresolved reference 'gravity'.
+app/src/main/java/com/dplay/app/MainActivity.kt:20:98: error: unresolved reference 'Gravity'.
+app/src/main/java/com/dplay/app/MainActivity.kt:20:114: error: unresolved reference 'setBackgroundColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:20:154: error: unresolved reference 'setPadding'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:50: error: unresolved reference 'TextView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:65: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:71: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:73: error: unresolved reference 'text'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:83: error: unresolved reference 'textSize'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:99: error: unresolved reference 'gravity'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:109: error: unresolved reference 'Gravity'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:125: error: unresolved reference 'setTextColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:159: error: unresolved reference 'layoutParams'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:174: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:203: error: unresolved reference 'LinearLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:248: error: unresolved reference 'setPadding'.
+app/src/main/java/com/dplay/app/MainActivity.kt:21:271: error: unresolved reference 'setOnClickListener'.
+app/src/main/java/com/dplay/app/MainActivity.kt:22:16: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:22:47: error: unresolved reference 'canGoBack'.
+app/src/main/java/com/dplay/app/MainActivity.kt:22:64: error: unresolved reference 'goBack'.
+app/src/main/java/com/dplay/app/MainActivity.kt:23:16: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:23:47: error: unresolved reference 'canGoForward'.
+app/src/main/java/com/dplay/app/MainActivity.kt:23:67: error: unresolved reference 'goForward'.
+app/src/main/java/com/dplay/app/MainActivity.kt:24:16: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:25:16: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:25:47: error: unresolved reference 'reload'.
+app/src/main/java/com/dplay/app/MainActivity.kt:26:16: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:26:53: error: unresolved reference 'url'.
+app/src/main/java/com/dplay/app/MainActivity.kt:26:123: error: unresolved reference 'getSystemService'.
+app/src/main/java/com/dplay/app/MainActivity.kt:26:140: error: unresolved reference 'CLIPBOARD_SERVICE'.
+app/src/main/java/com/dplay/app/MainActivity.kt:26:162: error: unresolved reference 'ClipboardManager'.
+app/src/main/java/com/dplay/app/MainActivity.kt:26:180: error: unresolved reference 'setPrimaryClip'.
+app/src/main/java/com/dplay/app/MainActivity.kt:26:195: error: unresolved reference 'ClipData'.
+app/src/main/java/com/dplay/app/MainActivity.kt:26:229: error: unresolved reference 'Toast'.
+app/src/main/java/com/dplay/app/MainActivity.kt:26:268: error: unresolved reference 'Toast'.
+app/src/main/java/com/dplay/app/MainActivity.kt:27:17: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:27:42: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:27:64: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:27:86: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:28:25: error: unresolved reference 'FrameLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:28:43: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:28:49: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:28:51: error: unresolved reference 'setBackgroundColor'.
+app/src/main/java/com/dplay/app/MainActivity.kt:28:91: error: unresolved reference 'visibility'.
+app/src/main/java/com/dplay/app/MainActivity.kt:28:104: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:29:14: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:29:37: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:29:61: error: unresolved reference 'setContentView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:31:16: error: unresolved reference 'setOnEditorActionListener'.
+app/src/main/java/com/dplay/app/MainActivity.kt:31:44: error: cannot infer type for implicit value parameter 'it'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:31:47: error: cannot infer type for value parameter 'id'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:31:51: error: cannot infer type for implicit value parameter 'it'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:31:66: error: unresolved reference 'EditorInfo'.
+app/src/main/java/com/dplay/app/MainActivity.kt:31:104: error: unresolved reference 'text'.
+app/src/main/java/com/dplay/app/MainActivity.kt:32:9: error: unresolved reference 'onBackPressedDispatcher'.
+app/src/main/java/com/dplay/app/MainActivity.kt:32:60: error: unresolved reference 'OnBackPressedCallback'.
+app/src/main/java/com/dplay/app/MainActivity.kt:34:47: error: unresolved reference 'webChromeClient'.
+app/src/main/java/com/dplay/app/MainActivity.kt:35:25: error: unresolved reference 'canGoBack'.
+app/src/main/java/com/dplay/app/MainActivity.kt:35:42: error: unresolved reference 'goBack'.
+app/src/main/java/com/dplay/app/MainActivity.kt:35:56: error: unresolved reference 'finish'.
+app/src/main/java/com/dplay/app/MainActivity.kt:39:37: error: unresolved reference 'setText'.
+    private fun loadHome() { urlBox.setText(""); web.loadDataWithBaseURL("https://dplay.local", HomePage.html, "text/html", "utf-8", null) }
+app/src/main/java/com/dplay/app/MainActivity.kt:39:54: error: unresolved reference 'loadDataWithBaseURL'.
+    private fun loadHome() { urlBox.setText(""); web.loadDataWithBaseURL("https://dplay.local", HomePage.html, "text/html", "utf-8", null) }
+app/src/main/java/com/dplay/app/MainActivity.kt:43:13: error: unresolved reference 'loadUrl'.
+app/src/main/java/com/dplay/app/MainActivity.kt:45:6: error: unresolved reference 'SuppressLint'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:13: error: unresolved reference 'settings'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:22: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:28: error: cannot infer type for type parameter 'T'. Specify it explicitly.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:30: error: unresolved reference 'javaScriptEnabled'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:56: error: unresolved reference 'domStorageEnabled'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:82: error: unresolved reference 'mediaPlaybackRequiresUserGesture'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:124: error: unresolved reference 'setSupportMultipleWindows'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:158: error: unresolved reference 'javaScriptCanOpenWindowsAutomatically'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:205: error: unresolved reference 'useWideViewPort'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:229: error: unresolved reference 'loadWithOverviewMode'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:258: error: unresolved reference 'builtInZoomControls'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:286: error: unresolved reference 'displayZoomControls'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:315: error: unresolved reference 'userAgentString'.
+app/src/main/java/com/dplay/app/MainActivity.kt:47:333: error: unresolved reference 'userAgentString'.
+app/src/main/java/com/dplay/app/MainActivity.kt:48:13: error: unresolved reference 'webViewClient'.
+app/src/main/java/com/dplay/app/MainActivity.kt:48:38: error: unresolved reference 'WebViewClient'.
+app/src/main/java/com/dplay/app/MainActivity.kt:49:52: error: unresolved reference 'WebView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:49:65: error: unresolved reference 'WebResourceRequest'.
+app/src/main/java/com/dplay/app/MainActivity.kt:49:87: error: unresolved reference 'WebResourceResponse'.
+app/src/main/java/com/dplay/app/MainActivity.kt:50:28: error: unresolved reference 'url'.
+app/src/main/java/com/dplay/app/MainActivity.kt:51:42: error: unresolved reference 'runOnUiThread'.
+                if (AdBlocker.isAd(u)) { runOnUiThread { shieldTxt.text = "AD:" + AdBlocker.blockedCount }; return AdBlocker.emptyResponse() }
+app/src/main/java/com/dplay/app/MainActivity.kt:51:68: error: unresolved reference 'text'.
+                if (AdBlocker.isAd(u)) { runOnUiThread { shieldTxt.text = "AD:" + AdBlocker.blockedCount }; return AdBlocker.emptyResponse() }
+app/src/main/java/com/dplay/app/MainActivity.kt:54:54: error: unresolved reference 'WebView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:54:67: error: unresolved reference 'WebResourceRequest'.
+app/src/main/java/com/dplay/app/MainActivity.kt:55:28: error: unresolved reference 'url'.
+app/src/main/java/com/dplay/app/MainActivity.kt:56:52: error: unresolved reference 'text'.
+                if (AdBlocker.isAd(u)) { shieldTxt.text = "AD:" + AdBlocker.blockedCount; return true }
+app/src/main/java/com/dplay/app/MainActivity.kt:60:43: error: unresolved reference 'WebView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:60:68: error: unresolved reference 'Bitmap'.
+app/src/main/java/com/dplay/app/MainActivity.kt:60:141: error: unresolved reference 'setText'.
+app/src/main/java/com/dplay/app/MainActivity.kt:61:44: error: unresolved reference 'WebView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:20: error: unresolved reference 'evaluateJavascript'.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:121: error: at least one leading whitespace is required.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:121: error: unresolved reference 'ad' on receiver of type 'String'.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:123: error: unresolved reference 'unaryMinus' for operator '-' on receiver of type 'String'.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:136: error: at least one leading whitespace is required.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:138: error: unresolved reference 'unaryMinus' for operator '-' on receiver of type 'String'.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:148: error: at least one leading whitespace is required.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:148: error: at least one trailing whitespace is required.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:165: error: at least one leading whitespace is required.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:165: error: at least one trailing whitespace is required.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:186: error: at least one leading whitespace is required.
+app/src/main/java/com/dplay/app/MainActivity.kt:62:186: error: at least one trailing whitespace is required.
+app/src/main/java/com/dplay/app/MainActivity.kt:65:13: error: unresolved reference 'webChromeClient'.
+app/src/main/java/com/dplay/app/MainActivity.kt:65:40: error: unresolved reference 'WebChromeClient'.
+app/src/main/java/com/dplay/app/MainActivity.kt:66:47: error: unresolved reference 'WebView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:66:71: error: unresolved reference 'visibility'.
+app/src/main/java/com/dplay/app/MainActivity.kt:66:97: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:66:115: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:66:130: error: unresolved reference 'progress'.
+app/src/main/java/com/dplay/app/MainActivity.kt:67:49: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:67:60: error: unresolved reference 'CustomViewCallback'.
+app/src/main/java/com/dplay/app/MainActivity.kt:68:47: error: unresolved reference 'onCustomViewHidden'.
+app/src/main/java/com/dplay/app/MainActivity.kt:69:65: error: unresolved reference 'visibility'.
+app/src/main/java/com/dplay/app/MainActivity.kt:69:78: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:70:31: error: unresolved reference 'removeAllViews'.
+app/src/main/java/com/dplay/app/MainActivity.kt:70:63: error: unresolved reference 'addView'.
+app/src/main/java/com/dplay/app/MainActivity.kt:70:77: error: unresolved reference 'FrameLayout'.
+app/src/main/java/com/dplay/app/MainActivity.kt:71:31: error: unresolved reference 'visibility'.
+app/src/main/java/com/dplay/app/MainActivity.kt:71:44: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:71:72: error: unresolved reference 'bringToFront'.
+app/src/main/java/com/dplay/app/MainActivity.kt:72:17: error: unresolved reference 'window'.
+app/src/main/java/com/dplay/app/MainActivity.kt:72:33: error: unresolved reference 'WindowManager'.
+app/src/main/java/com/dplay/app/MainActivity.kt:74:17: error: unresolved reference 'window'.
+app/src/main/java/com/dplay/app/MainActivity.kt:74:56: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:74:90: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:74:129: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:75:17: error: unresolved reference 'requestedOrientation'.
+app/src/main/java/com/dplay/app/MainActivity.kt:75:40: error: unresolved reference 'ActivityInfo'.
+app/src/main/java/com/dplay/app/MainActivity.kt:78:31: error: unresolved reference 'removeAllViews'.
+app/src/main/java/com/dplay/app/MainActivity.kt:78:63: error: unresolved reference 'visibility'.
+app/src/main/java/com/dplay/app/MainActivity.kt:78:76: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:78:95: error: unresolved reference 'visibility'.
+app/src/main/java/com/dplay/app/MainActivity.kt:78:108: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:79:52: error: unresolved reference 'onCustomViewHidden'.
+app/src/main/java/com/dplay/app/MainActivity.kt:80:17: error: unresolved reference 'window'.
+app/src/main/java/com/dplay/app/MainActivity.kt:80:35: error: unresolved reference 'WindowManager'.
+app/src/main/java/com/dplay/app/MainActivity.kt:82:17: error: unresolved reference 'window'.
+app/src/main/java/com/dplay/app/MainActivity.kt:82:55: error: unresolved reference 'View'.
+app/src/main/java/com/dplay/app/MainActivity.kt:83:17: error: unresolved reference 'requestedOrientation'.
+app/src/main/java/com/dplay/app/MainActivity.kt:83:40: error: unresolved reference 'ActivityInfo'.
+[3/3] Auditoria piloto terminada.
+
+=== app/src/main/java/com/dplay/app/AdBlocker.kt ===
+package com.dplay.app
+import android.net.Uri; import android.webkit.WebResourceResponse; import java.io.ByteArrayInputStream
+object AdBlocker {
+    var blockedCount = 0
+    private val badHosts = listOf("doubleclick","googlesyndication","googleadservices","adnxs","popads","popcash","propellerads","exoclick","juicyads","trafficjunky","taboola","outbrain","criteo","pubmatic","rubiconproject","openx","adsterra","onclickads","monetag","hilltopads","admaven","mgid","revcontent","zedo","adsrvr","scorecardresearch","hotjar","yandex","mc.yandex","adcolony","unityads","applovin","vungle","chartboost","inmobi","smaato","tapjoy","ironsource","https://facebook.com","connect.facebook","analytics.google","googletagmanager","pagead","adsystem","adserver","banner","popup","popunder","tracking","tracker","telemetry","metrics","clickadu","tsyndicate","realsrv","bidgear","adtelligent","smartadserver","bidswitch","casalemedia","contextweb","indexww","lijit","media.net","sharethrough","sonobi","sovrn","spotxchange","teads","triplelift","undertone","yieldmo")
+    fun isAd(url: String): Boolean {
+        val u = url.lowercase(); val host = try { Uri.parse(u).host ?: "" } catch (_: Exception) { "" }
+        if (badHosts.any { host.contains(it) || u.contains("/ads/") || u.contains("popunder") || u.contains("adserver") }) { blockedCount++; return true }
+        return false
+    }
+    fun emptyResponse() = WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+}
+=== app/src/main/java/com/dplay/app/AppController.kt ===
+package com.dplay.app
+import android.app.Application; import android.content.Intent; import android.util.Log; import java.io.PrintWriter; import java.io.StringWriter
+class AppController : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        val prev = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            try {
+                val sw = StringWriter(); e.printStackTrace(PrintWriter(sw))
+                val i = Intent(this, CrashActivity::class.java).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK); putExtra("ERR", sw.toString()) }
+                startActivity(i)
+            } catch (_: Exception) { prev?.uncaughtException(t, e) }
+            android.os.Process.killProcess(android.os.Process.myPid())
+        }
+    }
+}
+=== app/src/main/java/com/dplay/app/CrashActivity.kt ===
+package com.dplay.app
+import android.content.*; import android.os.Bundle; import android.widget.*; import androidx.appcompat.app.AppCompatActivity
+class CrashActivity : AppCompatActivity() {
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b); val err = intent.getStringExtra("ERR") ?: "Error desconocido"
+        val tv = TextView(this).apply { text = "DPLAY CRASH REPORT:\n\n" + err; setTextColor(0xFF00E5FF.toInt()); textSize = 12f; setPadding(24,24,24,24) }
+        val btn = Button(this).apply { text = "COPIAR REPORTE"; setOnClickListener { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("err", err)); Toast.makeText(this@CrashActivity,"Copiado",Toast.LENGTH_SHORT).show() } }
+        setContentView(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF000000.toInt()); addView(btn); addView(ScrollView(this@CrashActivity).apply { addView(tv) }) })
+    }
+}
+=== app/src/main/java/com/dplay/app/HomePage.kt ===
+package com.dplay.app
+object HomePage {
+    val html = """<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+    body{background:#000;color:#fff;font-family:sans-serif;margin:0;padding:22px 16px;text-align:center}
+    .logo{font-size:32px;font-weight:900;background:linear-gradient(90deg,#00E5FF,#7C4DFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+    .sub{color:#8A94A6;font-size:13px;margin-bottom:24px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:460px;margin:0 auto}
+    .card{background:#12151C;border:1px solid #1F2430;border-radius:16px;padding:18px 12px;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .card:active{border-color:#00E5FF;transform:scale(0.98)}
+    .ico{font-size:26px}.ttl{font-weight:700;font-size:14px}.tag{font-size:11px;color:#00E5FF}
+    </style></head><body><div class="logo">Dplay</div><div class="sub">Streaming & Navegaci&oacute;n Sin Anuncios</div>
+    <div class="grid">
+    <a class="card" href="https://youtube.com"><div class="ico">&#9654;&#65039;</div><div class="ttl">YouTube</div><div class="tag">Sin anuncios</div></a>
+    <a class="card" href="https://google.com"><div class="ico">&#128269;</div><div class="ttl">Google</div><div class="tag">Buscador web</div></a>
+    <a class="card" href="https://cuevana.biz"><div class="ico">&#127916;</div><div class="ttl">Cuevana</div><div class="tag">Pel&iacute;culas y Series</div></a>
+    <a class="card" href="https://animeflv.net"><div class="ico">&#127884;</div><div class="ttl">AnimeFLV</div><div class="tag">Anime HD</div></a>
+    <a class="card" href="https://pluto.tv"><div class="ico">&#128250;</div><div class="ttl">Pluto TV</div><div class="tag">TV en Vivo</div></a>
+    <a class="card" href="https://twitch.tv"><div class="ico">&#127918;</div><div class="ttl">Twitch</div><div class="tag">Directos</div></a>
+    </div></body></html>"""
+}
+=== app/src/main/java/com/dplay/app/MainActivity.kt ===
+package com.dplay.app
+import android.annotation.SuppressLint; import android.content.ClipData; import android.content.ClipboardManager; import android.content.pm.ActivityInfo; import android.graphics.Bitmap; import android.graphics.drawable.GradientDrawable; import android.os.Bundle; import android.view.*; import android.view.inputmethod.EditorInfo; import android.webkit.*; import android.widget.*; import androidx.activity.OnBackPressedCallback; import androidx.appcompat.app.AppCompatActivity; import androidx.core.view.ViewCompat; import androidx.core.view.WindowInsetsCompat
+class MainActivity : AppCompatActivity() {
+    private lateinit var web: WebView; private lateinit var urlBox: EditText; private lateinit var shieldTxt: TextView; private lateinit var bar: ProgressBar
+    private var customView: View? = null; private var customCallback: WebChromeClient.CustomViewCallback? = null; private lateinit var fullContainer: FrameLayout; private lateinit var mainCol: LinearLayout
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        val root = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()) }
+        mainCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        ViewCompat.setOnApplyWindowInsetsListener(mainCol) { v, ins -> val s = ins.getInsets(WindowInsetsCompat.Type.systemBars()); v.setPadding(s.left, s.top, s.right, s.bottom); ins }
+        val topBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setBackgroundColor(0xFF0A0C10.toInt()); setPadding(18,14,18,14) }
+        val pill = GradientDrawable().apply { setColor(0xFF161B24.toInt()); cornerRadius = 48f; setStroke(2, 0xFF252D3D.toInt()) }
+        urlBox = EditText(this).apply { hint = "Buscar en Google o pegar URL..."; setHintTextColor(0xFF7A8599.toInt()); setTextColor(0xFFFFFFFF.toInt()); textSize = 14f; isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_GO; background = pill; setPadding(32,16,32,16); layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f) }
+        shieldTxt = TextView(this).apply { text = "AD:0"; textSize = 12f; setTextColor(0xFF00E5FF.toInt()); setPadding(18,10,12,10) }
+        val btnClear = TextView(this).apply { text = "X"; textSize = 15f; setTextColor(0xFF8A94A6.toInt()); setPadding(12,10,12,10); setOnClickListener { urlBox.setText(""); urlBox.requestFocus() } }
+        topBar.addView(urlBox); topBar.addView(btnClear); topBar.addView(shieldTxt)
+        bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; visibility = View.GONE; layoutParams = LinearLayout.LayoutParams(-1, 5) }
+        web = WebView(this).apply { layoutParams = LinearLayout.LayoutParams(-1, 0, 1f); setBackgroundColor(0xFF000000.toInt()) }
+        val botBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER; setBackgroundColor(0xFF0A0C10.toInt()); setPadding(0,8,0,8) }
+        fun navBtn(t: String, act: () -> Unit) = TextView(this).apply { text = t; textSize = 18f; gravity = Gravity.CENTER; setTextColor(0xFFD0D7E5.toInt()); layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f); setPadding(0,10,0,10); setOnClickListener { act() } }
+        botBar.addView(navBtn("<-") { if (web.canGoBack()) web.goBack() })
+        botBar.addView(navBtn("->") { if (web.canGoForward()) web.goForward() })
+        botBar.addView(navBtn("HOME") { loadHome() })
+        botBar.addView(navBtn("RELOAD") { web.reload() })
+        botBar.addView(navBtn("COPY") { val u = web.url ?: ""; if (u.startsWith("http") && !u.contains("dplay.local")) { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("url", u)); Toast.makeText(this, "Enlace copiado", Toast.LENGTH_SHORT).show() } })
+        mainCol.addView(topBar); mainCol.addView(bar); mainCol.addView(web); mainCol.addView(botBar)
+        fullContainer = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()); visibility = View.GONE }
+        root.addView(mainCol); root.addView(fullContainer); setContentView(root)
+        setupWeb(); loadHome()
+        urlBox.setOnEditorActionListener { _, id, _ -> if (id == EditorInfo.IME_ACTION_GO) { go(urlBox.text.toString()); true } else false }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (customView != null) { web.webChromeClient?.onHideCustomView(); return }
+                if (web.canGoBack()) web.goBack() else finish()
+            }
+        })
+    }
+    private fun loadHome() { urlBox.setText(""); web.loadDataWithBaseURL("https://dplay.local", HomePage.html, "text/html", "utf-8", null) }
+    private fun go(raw: String) {
+        val q = raw.trim(); if (q.isEmpty()) return
+        val target = when { q.startsWith("http://") || q.startsWith("https://") -> q; q.contains(".") && !q.contains(" ") -> "https://$q"; else -> "https://google.com" + java.net.URLEncoder.encode(q, "UTF-8") }
+        web.loadUrl(target)
+    }
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun setupWeb() {
+        web.settings.apply { javaScriptEnabled = true; domStorageEnabled = true; mediaPlaybackRequiresUserGesture = false; setSupportMultipleWindows(false); javaScriptCanOpenWindowsAutomatically = false; useWideViewPort = true; loadWithOverviewMode = true; builtInZoomControls = true; displayZoomControls = false; userAgentString = userAgentString.replace("; wv", "") }
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(v: WebView?, r: WebResourceRequest?): WebResourceResponse? {
+                val u = r?.url?.toString() ?: return null
+                if (AdBlocker.isAd(u)) { runOnUiThread { shieldTxt.text = "AD:" + AdBlocker.blockedCount }; return AdBlocker.emptyResponse() }
+                return null
+            }
+            override fun shouldOverrideUrlLoading(v: WebView?, r: WebResourceRequest?): Boolean {
+                val u = r?.url?.toString() ?: return false
+                if (AdBlocker.isAd(u)) { shieldTxt.text = "AD:" + AdBlocker.blockedCount; return true }
+                if (!u.startsWith("http://") && !u.startsWith("https://")) return true
+                return false
+            }
+            override fun onPageStarted(v: WebView?, u: String?, f: Bitmap?) { if (u != null && !u.startsWith("https://dplay.local")) urlBox.setText(u) }
+            override fun onPageFinished(v: WebView?, u: String?) {
+                v?.evaluateJavascript("(function(){window.open=function(){return null;};document.querySelectorAll([id*="ad-"],[class*="ad-"],[id*="popup"],[class*="popup"],iframe[src*="ads"]).forEach(e=>e.remove());})();", null)
+            }
+        }
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onProgressChanged(v: WebView?, p: Int) { bar.visibility = if (p < 100) View.VISIBLE else View.GONE; bar.progress = p }
+            override fun onShowCustomView(view: View?, cb: CustomViewCallback?) {
+                if (customView != null) { cb?.onCustomViewHidden(); return }
+                customView = view; customCallback = cb; mainCol.visibility = View.GONE
+                fullContainer.removeAllViews(); fullContainer.addView(view, FrameLayout.LayoutParams(-1, -1))
+                fullContainer.visibility = View.VISIBLE; fullContainer.bringToFront()
+                window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                @Suppress("DEPRECATION")
+                window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
+                requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            }
+            override fun onHideCustomView() {
+                fullContainer.removeAllViews(); fullContainer.visibility = View.GONE; mainCol.visibility = View.VISIBLE
+                customView = null; customCallback?.onCustomViewHidden()
+                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                @Suppress("DEPRECATION")
+                window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE
+                requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            }
+        }
+    }
+}

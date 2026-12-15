@@ -59,7 +59,7 @@ class MainActivity : AppCompatActivity() {
             }
             override fun onPageStarted(v: WebView?, u: String?, f: Bitmap?) { if (u != null && !u.startsWith("https://dplay.local")) urlBox.setText(u) }
             override fun onPageFinished(v: WebView?, u: String?) {
-                v?.evaluateJavascript("(function(){window.open=function(){return null;};document.querySelectorAll([id*="ad-"],[class*="ad-"],[id*="popup"],[class*="popup"],iframe[src*="ads"]).forEach(e=>e.remove());})();", null)
+                v?.evaluateJavascript("(function(){window.open=function(){return null;};document.querySelectorAll('[id*=ad-],[class*=ad-],[id*=popup],[class*=popup],iframe[src*=ads]').forEach(e=>e.remove());})();", null)
             }
         }
         web.webChromeClient = object : WebChromeClient() {
