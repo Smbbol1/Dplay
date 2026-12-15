@@ -15,7 +15,7 @@ class MainActivity : AppCompatActivity() {
         shieldTxt = TextView(this).apply { text = "AD:0"; textSize = 12f; setTextColor(0xFF00E5FF.toInt()); setPadding(18,10,12,10) }
         val btnClear = TextView(this).apply { text = "X"; textSize = 15f; setTextColor(0xFF8A94A6.toInt()); setPadding(12,10,12,10); setOnClickListener { urlBox.setText(""); urlBox.requestFocus() } }
         topBar.addView(urlBox); topBar.addView(btnClear); topBar.addView(shieldTxt)
-        bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; visibility = View.GONE; layoutParams = LinearLayout.LayoutParams(-1, 5) }
+        bar = ProgressBar(this, null as android.util.AttributeSet?, android.R.attr.progressBarStyleHorizontal).apply { max = 100; visibility = View.GONE; layoutParams = LinearLayout.LayoutParams(-1, 5) }
         web = WebView(this).apply { layoutParams = LinearLayout.LayoutParams(-1, 0, 1f); setBackgroundColor(0xFF000000.toInt()) }
         val botBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER; setBackgroundColor(0xFF0A0C10.toInt()); setPadding(0,8,0,8) }
         fun navBtn(t: String, act: () -> Unit) = TextView(this).apply { text = t; textSize = 18f; gravity = Gravity.CENTER; setTextColor(0xFFD0D7E5.toInt()); layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f); setPadding(0,10,0,10); setOnClickListener { act() } }
