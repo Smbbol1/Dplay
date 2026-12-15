@@ -1,5 +1,5 @@
 package com.dplay.app
-import android.annotation.SuppressLint; import android.content.ClipData; import android.content.ClipboardManager; import android.content.pm.ActivityInfo; import android.graphics.Bitmap; import android.graphics.drawable.GradientDrawable; import android.os.Bundle; import android.view.*; import android.view.inputmethod.EditorInfo; import android.webkit.*; import android.widget.*; import androidx.activity.OnBackPressedCallback; import androidx.appcompat.app.AppCompatActivity; import androidx.core.view.ViewCompat; import androidx.core.view.WindowInsetsCompat
+import android.annotation.SuppressLint; import android.content.ClipData; import android.content.ClipboardManager; import android.content.pm.ActivityInfo; import android.graphics.Bitmap; import android.graphics.drawable.GradientDrawable; import android.os.Bundle; import android.view.*; import android.view.inputmethod.EditorInfo; import android.webkit.*; import android.widget.*; import androidx.activity.OnBackPressedCallback; import androidx.appcompat.app.AppCompatActivity; 
 class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView; private lateinit var urlBox: EditText; private lateinit var shieldTxt: TextView; private lateinit var bar: ProgressBar
     private var customView: View? = null; private var customCallback: WebChromeClient.CustomViewCallback? = null; private lateinit var fullContainer: FrameLayout; private lateinit var mainCol: LinearLayout
@@ -8,7 +8,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(b)
         val root = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()) }
         mainCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        ViewCompat.setOnApplyWindowInsetsListener(mainCol) { v, ins -> val s = ins.getInsets(WindowInsetsCompat.Type.systemBars()); v.setPadding(s.left, s.top, s.right, s.bottom); ins }
+        mainCol.setOnApplyWindowInsetsListener { v, ins -> @Suppress("DEPRECATION") v.setPadding(ins.systemWindowInsetLeft, ins.systemWindowInsetTop, ins.systemWindowInsetRight, ins.systemWindowInsetBottom); ins }
         val topBar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setBackgroundColor(0xFF0A0C10.toInt()); setPadding(18,14,18,14) }
         val pill = GradientDrawable().apply { setColor(0xFF161B24.toInt()); cornerRadius = 48f; setStroke(2, 0xFF252D3D.toInt()) }
         urlBox = EditText(this).apply { hint = "Buscar en Google o pegar URL..."; setHintTextColor(0xFF7A8599.toInt()); setTextColor(0xFFFFFFFF.toInt()); textSize = 14f; isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_GO; background = pill; setPadding(32,16,32,16); layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f) }
