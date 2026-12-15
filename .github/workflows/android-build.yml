@@ -17,7 +17,7 @@ jobs:
       - name: Build Release APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease > build.log 2>&1 || (grep -E "^e: |FAILURE:|What went wrong" -A 3 build.log; exit 1)
+          ./gradlew assembleRelease > build.log 2>&1 || (grep -E "^e: |FAILURE:|What went wrong" -A 4 build.log; exit 1)
       - name: Sign APK
         run: |
           keytool -genkeypair -v -keystore dplay.jks -alias dplay -keyalg RSA -keysize 2048 -validity 10000 -storepass dplay2026 -keypass dplay2026 -dname "CN=Dplay,O=Dplay,C=BO"
